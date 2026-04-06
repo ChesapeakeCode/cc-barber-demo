@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-charcoal: #2C2C2C;
+  --color-charcoal-800: #3d3d3d;
+  --color-gold: #C4A265;
+  --color-gold-light: #d4b87a;
+  --color-gold-dark: #a8854a;
+  --color-cream: #F5F0E8;
+  --color-cream-dark: #1c1814;
+  --color-cream-800: #e8e0d0;
+
+  --font-heading: var(--font-playfair);
+  --font-body: var(--font-lora);
+  --font-data: var(--font-ibm-plex-mono);
+}
+
+:root {
+  --bg: #F5F0E8;
+  --bg-card: #ffffff;
+  --fg: #2C2C2C;
+  --fg-muted: #6b6560;
+  --border: #d4c9b8;
+  --gold: #C4A265;
+}
+
+.dark {
+  --bg: #1c1814;
+  --bg-card: #252018;
+  --fg: #F5F0E8;
+  --fg-muted: #a09080;
+  --border: #3d3428;
+  --gold: #C4A265;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body), Georgia, serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading), Georgia, serif;
+}
+
+.font-data {
+  font-family: var(--font-data), monospace;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* Gold button */
+.btn-gold {
+  background-color: var(--gold);
+  color: #1c1814;
+  font-family: var(--font-heading), Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  transition: all 0.2s ease;
+}
+.btn-gold:hover {
+  background-color: #d4b87a;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(196, 162, 101, 0.4);
+}
+
+/* Section divider */
+.gold-divider {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* Card */
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
